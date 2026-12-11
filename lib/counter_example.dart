@@ -20,7 +20,7 @@ class _CounterExampleState extends State<CounterExample> {
       body: Center(
         child: Obx(() {
           return Text(
-            'Counter: ${counterController.counter}',
+            'Custom Counter with the help of GetX: ${counterController.counter}',
             style: TextStyle(fontSize: 24),
           );
         }),
