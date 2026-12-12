@@ -18,12 +18,38 @@ class _CounterExampleState extends State<CounterExample> {
     return Scaffold(
       appBar: AppBar(title: Text('Counter Example')),
       body: Center(
-        child: Obx(() {
-          return Text(
-            'Custom Counter with the help of GetX: ${counterController.counter}',
-            style: TextStyle(fontSize: 24),
-          );
-        }),
+        child:  Row(
+          children: [
+             GetBuilder<CounterController>(
+              id: 'counter',
+              builder: (controller) {
+                print("Counter Rebuilds after every increment");
+                return Text(
+                    'Counter: ${controller.counter}',
+                    style: TextStyle(fontSize: 24),
+                );
+              }
+            ),
+             GetBuilder<CounterController>(
+              builder: (controller) {
+                print("Likes Count Rebuilds after every increment");
+                return Text(
+                    'Likes: ${controller.likesCount}',
+                    style: TextStyle(fontSize: 24),
+                );
+              }
+            ),
+            GetBuilder<CounterController>(
+              builder: (controller) {
+                print("Comments Count Rebuilds after every increment");
+                return Text(
+                    'Comments: ${controller.commentsCount}',
+                    style: TextStyle(fontSize: 24),
+                );
+              }
+            ),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
