@@ -53,7 +53,7 @@ class _CounterExampleState extends State<CounterExample> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          counterController.incrementCounter();
+          counterController.isUserAuthenticated.value = !counterController.isUserAuthenticated.value;
         },
         child: Icon(Icons.add),
       ),

@@ -4,6 +4,12 @@ import 'package:pseb_md/counter_example.dart';
 import 'package:pseb_md/overlays_demo.dart';
 import 'package:pseb_md/second_screen.dart';
 
+import 'bindings/create_task_binding.dart';
+import 'bindings/tasks_binding.dart';
+import 'views/create_task_view.dart';
+import 'views/splash_screen.dart';
+import 'views/tasks_views.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -17,7 +23,21 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const CounterExample(),
+      // home: const CounterExample(),
+      initialRoute: '/splash',
+      getPages: [
+        GetPage(name: '/splash', page: () => SplashScreen()),
+        GetPage(
+          name: '/tasks',
+          page: () => const TasksViews(),
+          binding: TaskBinding(),
+        ),
+        GetPage(
+          name: '/create-task',
+          page: () => const CreateTaskView(),
+          binding: CreateTaskBinding(),
+        ),
+      ],
     );
   }
 }

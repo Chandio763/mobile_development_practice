@@ -1,6 +1,34 @@
 import 'package:get/get.dart';
 
-class CounterController extends GetxController{
+class CounterController extends GetxController {
+
+
+  RxBool isUserAuthenticated = false.obs;
+
+
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
+    counter = 5;
+
+    ever(isUserAuthenticated, (value){
+      print("User Authenticated: $value");
+    });
+  }
+
+  @override
+  onReady() {
+    super.onReady();
+    print("onReady called");
+  }
+
+  @override
+  onClose() {
+    counter =0;
+    likesCount = 0;
+    commentsCount = 0;
+  }
 
   var counter = 0;
 
@@ -8,20 +36,18 @@ class CounterController extends GetxController{
 
   var commentsCount = 0;
 
-  void incrementCounter(){
+  void incrementCounter() {
     counter++;
     update(['counter']);
   }
 
-  void incrementLikesCount(){
+  void incrementLikesCount() {
     likesCount++;
     update();
   }
 
-  void incrementCommentsCount(){
+  void incrementCommentsCount() {
     commentsCount++;
     update();
   }
-
-
 }
