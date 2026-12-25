@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../controllers/create_task_controller.dart';
 import '../controllers/tasks_controller.dart';
 import '../models/task.dart';
 
@@ -10,8 +11,7 @@ class CreateTaskView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-    TextEditingController _titleController = TextEditingController();
-    TextEditingController _descriptionController = TextEditingController();
+    var createController = Get.find<CreateTaskController>();
     return Scaffold(
       appBar: AppBar(title: Text('Create Task')),
       body: Padding(
@@ -30,7 +30,7 @@ class CreateTaskView extends StatelessWidget {
                     }
                     return null;
                   },
-                  controller: _titleController,
+                  controller: createController.titleController,
                   decoration: InputDecoration(labelText: 'Title'),
                 ),
                 TextFormField(
@@ -42,18 +42,28 @@ class CreateTaskView extends StatelessWidget {
                     }
                     return null;
                   },
-                  controller: _descriptionController,
+                  controller: createController.descriptionController,
                   decoration: InputDecoration(labelText: 'Description'),
                 ),
                 ElevatedButton(
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       // Process data.
-                      var tasksController = Get.find<TaskController>();
-                      tasksController.createTask(TaskModel(
-                        title: _titleController.text,
-                        description: _descriptionController.text,
-                      ));
+                      if(createController.task != null && createController.index != null) {
+                        var task = TaskModel(
+                          title: createController.titleController.text,
+                          description: createController.descriptionController.text,
+                          isCompleted: createController.task!.isCompleted,
+                          completedAt: createController.task!.completedAt,
+                        );
+                        Get.find<TaskController>().updateTask(createController.index!, task);
+                      } else {
+                        var task = TaskModel(
+                          title: createController.titleController.text,
+                          description: createController.descriptionController.text,
+                        );
+                        Get.find<TaskController>().createTask(task);
+                      }
                       Get.back();
                     }
                   },

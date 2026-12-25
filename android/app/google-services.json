@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "474908204718",
+    "project_id": "pseb-mobile-development",
+    "storage_bucket": "pseb-mobile-development.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:474908204718:android:d2f72a78d1f2742a86173f",
+        "android_client_info": {
+          "package_name": "com.example.pseb_md"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDutVtGzxv606EbO7e1XTUUK3TNoG85-Ts"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,9 +1,11 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/state_manager.dart';
 
 import '../controllers/tasks_controller.dart';
+import '../controllers/auth_controller.dart';
 
 class TasksViews extends StatelessWidget {
   const TasksViews({super.key});
@@ -12,7 +14,18 @@ class TasksViews extends StatelessWidget {
   Widget build(BuildContext context) {
     var tasksController = Get.find<TaskController>();
     return Scaffold(
-      appBar: AppBar(title: Text('Tasks')),
+      appBar: AppBar(
+        title: Text('Tasks'),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.logout),
+            tooltip: 'Logout',
+            onPressed: () {
+              FirebaseAuth.instance.signOut();
+            },
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Obx(() {
           if (tasksController.tasksList.isEmpty) {
@@ -41,11 +54,12 @@ class TasksViews extends StatelessWidget {
                           "${tasksController.tasksList[index].completedAt ?? ''}",
                         )
                       : IconButton(
-                          icon: Icon(Icons.delete),
+                          icon: Icon(Icons.edit),
                           onPressed: () {
-                            tasksController.deleteTask(
-                              tasksController.tasksList[index],
-                            );
+                            Get.toNamed('/create-task', arguments:{
+                              'task': tasksController.tasksList[index],
+                              'index': index,
+                            });
                           },
                         ),
                 );
