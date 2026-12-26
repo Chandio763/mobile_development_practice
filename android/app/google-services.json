@@ -1,13 +1,32 @@
 {
   "project_info": {
-    "project_number": "474908204718",
-    "project_id": "pseb-mobile-development",
-    "storage_bucket": "pseb-mobile-development.firebasestorage.app"
+    "project_number": "536364226745",
+    "project_id": "fiverrrr34e",
+    "storage_bucket": "fiverrrr34e.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:474908204718:android:d2f72a78d1f2742a86173f",
+        "mobilesdk_app_id": "1:536364226745:android:d413deba1c3d3216d42368",
+        "android_client_info": {
+          "package_name": "com.example.boa_user_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536364226745:android:caca2b68e6bb8ff4d42368",
         "android_client_info": {
           "package_name": "com.example.pseb_md"
         }
@@ -15,7 +34,45 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDutVtGzxv606EbO7e1XTUUK3TNoG85-Ts"
+          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536364226745:android:2a2ed067bebc9731d42368",
+        "android_client_info": {
+          "package_name": "de.assignoperator.ao"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536364226745:android:40976f8df4e99f95d42368",
+        "android_client_info": {
+          "package_name": "de.safevacu.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
         }
       ],
       "services": {

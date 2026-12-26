@@ -110,7 +110,7 @@ class SignupView extends StatelessWidget {
                             : () async {
                               bool success = await controller.signup();
                               if (success) {
-                                // Get.offAllNamed("/tasks");
+                                Get.offAllNamed("/tasks");
                               }
                             },
                         child: controller.isLoading.value

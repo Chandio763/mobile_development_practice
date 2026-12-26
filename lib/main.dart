@@ -13,6 +13,7 @@ import 'controllers/auth_controller.dart';
 import 'firebase_options.dart';
 import 'bindings/tasks_binding.dart';
 import 'views/create_task_view.dart';
+import 'views/forgot_password_view.dart';
 import 'views/login_view.dart';
 import 'views/signup_view.dart';
 import 'views/splash_screen.dart';
@@ -20,7 +21,9 @@ import 'views/tasks_views.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(
+    name: 'pseb_md',
+    options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -56,6 +59,10 @@ class MyApp extends StatelessWidget {
         GetPage(name: '/splash', page: () => SplashScreen()),
         GetPage(name: '/login', page: () => const LoginView()),
         GetPage(name: '/signup', page: () => const SignupView()),
+        GetPage(
+          name: '/forgot-password',
+          page: () => const ForgotPasswordView(),
+        ),
         GetPage(
           name: '/tasks',
           page: () => const TasksViews(),

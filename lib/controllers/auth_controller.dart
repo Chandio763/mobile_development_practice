@@ -14,6 +14,7 @@ class AuthController extends GetxController {
   // Form keys
   final loginFormKey = GlobalKey<FormState>();
   final signupFormKey = GlobalKey<FormState>();
+  final forgotPasswordFormKey = GlobalKey<FormState>();
 
   // Reactive state
   final isLoading = false.obs;
@@ -146,8 +147,35 @@ class AuthController extends GetxController {
     return false;
   }
 
-
-  sendForgotPasswordEmail(String email){
-    FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+  Future<bool> sendForgotPasswordEmail(String email) async {
+    try {
+      isLoading.value = true;
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      return true;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        Get.snackbar('User Not Found', 'No user found for that email.');
+      } else if (e.code == 'invalid-email') {
+        Get.snackbar('Invalid Email', 'Please enter a valid email.');
+      } else if (e.code == 'too-many-requests') {
+        Get.snackbar(
+          'Too Many Requests',
+          'Please wait a while before trying again.',
+        );
+      } else {
+        Get.snackbar(
+          'Error',
+          'Could not send the reset email. ${e.message ?? e.code}',
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Could not send the reset email. ${e.toString()}',
+      );
+    } finally {
+      isLoading.value = false;
+    }
+    return false;
   }
 }
