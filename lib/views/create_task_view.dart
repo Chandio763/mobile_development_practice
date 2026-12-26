@@ -45,43 +45,43 @@ class CreateTaskView extends StatelessWidget {
                   controller: createController.descriptionController,
                   decoration: InputDecoration(labelText: 'Description'),
                 ),
-                Obx(
-                   () {
-                    return ElevatedButton(
-                      onPressed: Get.find<TaskController>().isLoading.value ? null : () async {
-                        if (_formKey.currentState!.validate()) {
-                          // Process data.
-                          if (createController.task != null &&
-                              createController.index != null) {
-                            var task = TaskModel(
-                              title: createController.titleController.text,
-                              description:
-                                  createController.descriptionController.text,
-                              isCompleted: createController.task!.isCompleted,
-                              completedAt: createController.task!.completedAt,
-                            );
-                            Get.find<TaskController>().updateTask(
-                              createController.index!,
-                              task,
-                            );
-                          } else {
-                            var task = TaskModel(
-                              title: createController.titleController.text,
-                              description:
-                                  createController.descriptionController.text,
-                            );
-                            bool success = await Get.find<TaskController>()
-                                .createTask(task);
-                            if (success) {
-                              Get.back();
+                Obx(() {
+                  return ElevatedButton(
+                    onPressed: Get.find<TaskController>().isLoading.value
+                        ? null
+                        : () async {
+                            if (_formKey.currentState!.validate()) {
+                              // Process data.
+                              if (createController.task != null) {
+                                createController.task!.title =
+                                    createController.titleController.text;
+                                createController.task!.description =
+                                    createController.descriptionController.text;
+                                bool success = await Get.find<TaskController>()
+                                    .updateTask(createController.task!);
+                                if (success) {
+                                  Get.back();
+                                }
+                              } else {
+                                var task = TaskModel(
+                                  title: createController.titleController.text,
+                                  description: createController
+                                      .descriptionController
+                                      .text,
+                                );
+                                bool success = await Get.find<TaskController>()
+                                    .createTask(task);
+                                if (success) {
+                                  Get.back();
+                                }
+                              }
                             }
-                          }
-                        }
-                      },
-                      child: Get.find<TaskController>().isLoading.value ? CircularProgressIndicator() : Text('Submit'),
-                    );
-                  }
-                ),
+                          },
+                    child: Get.find<TaskController>().isLoading.value
+                        ? CircularProgressIndicator()
+                        : Text('Submit'),
+                  );
+                }),
               ],
             ),
           ),

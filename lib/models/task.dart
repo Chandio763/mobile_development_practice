@@ -1,4 +1,8 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class TaskModel {
+  String? uid;
+  DocumentReference? ref;
   String title;
   String description;
   bool isCompleted;
@@ -9,11 +13,14 @@ class TaskModel {
     required this.description,
     this.isCompleted = false,
     this.completedAt,
+    this.ref,
+    this.uid,
   });
 
   //Create a toMap method to store in firebase
   Map<String, dynamic> toMap() {
     return {
+      "uid": uid,
       "title": title,
       'description': description,
       'isCompleted': isCompleted,
@@ -21,8 +28,10 @@ class TaskModel {
     };
   }
 
-  static TaskModel fromMap(Map<String, dynamic> task) {
+  static TaskModel fromMap(Map<String, dynamic> task, DocumentReference ref) {
     return TaskModel(
+      uid: task['uid'],
+      ref : ref,
       title: task['title'],
       description: task['description'] ?? '',
       isCompleted: task['isCompleted'] ?? false,

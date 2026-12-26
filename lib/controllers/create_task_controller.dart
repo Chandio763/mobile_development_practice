@@ -8,7 +8,6 @@ class CreateTaskController extends GetxController {
   TextEditingController descriptionController = TextEditingController();
 
   TaskModel? task;
-  int? index;
 
   @override
   onInit() {
@@ -16,7 +15,6 @@ class CreateTaskController extends GetxController {
     if (Get.arguments != null && Get.arguments is Map<String, dynamic>) {
       var args = Get.arguments as Map<String, dynamic>;
       task = args['task'] as TaskModel?;
-      index = args['index'] as int?;
       if (task != null) {
         titleController.text = task!.title;
         descriptionController.text = task!.description;

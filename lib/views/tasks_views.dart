@@ -16,7 +16,7 @@ class TasksViews extends StatelessWidget {
     var tasksController = Get.find<TaskController>();
     return Scaffold(
       appBar: AppBar(
-        title: Text('Tasks'),
+        title: Text('${FirebaseAuth.instance.currentUser?.email}'),
         actions: [
           IconButton(
             icon: Icon(Icons.logout),
@@ -29,14 +29,17 @@ class TasksViews extends StatelessWidget {
       ),
       body: SafeArea(
         child: StreamBuilder(
-          stream: FirebaseFirestore.instance.collection('tasks').snapshots(),
+          stream: FirebaseFirestore.instance.collection('tasks').where('uid', isEqualTo: FirebaseAuth.instance.currentUser?.uid) .snapshots(),
           builder: (context, asyncSnapshot) {
             if (asyncSnapshot.connectionState == ConnectionState.waiting) {
-              return CircularProgressIndicator();
+              return Center(child: CircularProgressIndicator());
+            }
+            else if(asyncSnapshot.hasData && asyncSnapshot.data!.docs.isEmpty){
+              return Center(child: Text("No task Added"));
             }
             final List<TaskModel> tasks =
                 asyncSnapshot.data?.docs
-                    .map((item) => TaskModel.fromMap(item.data()))
+                    .map((item) => TaskModel.fromMap(item.data(), item.reference ))
                     .toList() ??
                 [];
             return ListView.builder(
@@ -48,16 +51,19 @@ class TasksViews extends StatelessWidget {
                   leading: Checkbox(
                     value: tasks[index].isCompleted,
                     onChanged: (value) {
-                      // var task = tasks[index];
-                      // task.isCompleted = !task.isCompleted;
-                      // task.completedAt = DateTime.now();
-                      // tasksController.updateTask(
-                      //   index,
-                      //   tasksController.tasksList[index],
-                      // );
+                      var task = tasks[index];
+                      task.isCompleted = !task.isCompleted;
+                      task.completedAt = DateTime.now();
+                      tasksController.updateTask(
+                        task
+                      );
                     },
                   ),
-                  trailing: tasks[index].isCompleted
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+
+                      tasks[index].isCompleted
                       ? Text("${tasks[index].completedAt ?? ''}")
                       : IconButton(
                           icon: Icon(Icons.edit),
@@ -65,12 +71,16 @@ class TasksViews extends StatelessWidget {
                             Get.toNamed(
                               '/create-task',
                               arguments: {
-                                'task': tasksController.tasksList[index],
-                                'index': index,
+                                'task': tasks[index],
                               },
                             );
                           },
                         ),
+                      IconButton(onPressed: (){
+                        tasksController.deleteTask(tasks[index].ref!);
+                      }, icon: Icon(Icons.delete))
+                    ],
+                  )
                 );
               },
             );
