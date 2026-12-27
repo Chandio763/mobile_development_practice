@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../controllers/create_task_controller.dart';
-import '../controllers/tasks_controller.dart';
 import '../models/task.dart';
 
 class CreateTaskView extends StatelessWidget {
@@ -98,12 +97,12 @@ class CreateTaskView extends StatelessWidget {
                 ),
                 Obx(() {
                   return ElevatedButton(
-                    onPressed: Get.find<TaskController>().isLoading.value
+                    onPressed: createController.isLoading.value
                         ? null
                         : () async {
                             if (_formKey.currentState!.validate()) {
                               if (createController.pickedImage != null) {
-                                String? url = await Get.find<TaskController>()
+                                String? url = await createController
                                     .uploadImage(createController.pickedImage!);
                                 if (url != null) {
                                   // Process data.
@@ -116,7 +115,7 @@ class CreateTaskView extends StatelessWidget {
                                             .text;
                                     createController.task!.imageUrl = url;
                                     bool success =
-                                        await Get.find<TaskController>()
+                                        await createController
                                             .updateTask(createController.task!);
                                     if (success) {
                                       Get.back();
@@ -131,7 +130,7 @@ class CreateTaskView extends StatelessWidget {
                                       imageUrl : url
                                     );
                                     bool success =
-                                        await Get.find<TaskController>()
+                                        await createController
                                             .createTask(task);
                                     if (success) {
                                       Get.back();
@@ -145,7 +144,7 @@ class CreateTaskView extends StatelessWidget {
                               }
                             }
                           },
-                    child: Get.find<TaskController>().isLoading.value
+                    child: createController.isLoading.value
                         ? CircularProgressIndicator()
                         : Text('Submit'),
                   );
