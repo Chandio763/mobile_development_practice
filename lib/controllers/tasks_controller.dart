@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get/get.dart';
 
 import '../models/task.dart';
@@ -7,7 +10,6 @@ import '../models/task.dart';
 class TaskController extends GetxController {
   var tasksList = <TaskModel>[].obs;
   RxBool isLoading = false.obs;
-
 
   Future<bool> createTask(TaskModel task) async {
     //Create Task in cloud firestore
@@ -71,6 +73,26 @@ class TaskController extends GetxController {
       // Handle unexpected non-Firebase errors (e.g., parsing, null check)
       Get.snackbar("Error", "Exception occured, ${e.toString()}");
       return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<String?> uploadImage(File pickedImage) async {
+    try {
+      isLoading.value = true;
+      // Create a storage reference from your app
+      final storageRef = FirebaseStorage.instance.ref();
+
+      // Create a reference to 'images/mountains.jpg'
+      final imagesRef = storageRef.child(
+        "images/${DateTime.now().millisecondsSinceEpoch}.png",
+      );
+      await imagesRef.putFile(pickedImage);
+      return await imagesRef.getDownloadURL();
+    } catch (e) {
+      Get.snackbar("Error", "Error Uploading image");
+      return null;
     } finally {
       isLoading.value = false;
     }

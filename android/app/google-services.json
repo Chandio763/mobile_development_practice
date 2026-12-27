@@ -1,83 +1,103 @@
 {
   "project_info": {
-    "project_number": "536364226745",
-    "project_id": "fiverrrr34e",
-    "storage_bucket": "fiverrrr34e.appspot.com"
+    "project_number": "594621823932",
+    "project_id": "medical-app-76413",
+    "storage_bucket": "medical-app-76413.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:536364226745:android:d413deba1c3d3216d42368",
-        "android_client_info": {
-          "package_name": "com.example.boa_user_app"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:536364226745:android:caca2b68e6bb8ff4d42368",
+        "mobilesdk_app_id": "1:594621823932:android:1c05209a9c979b3c6d89b9",
         "android_client_info": {
           "package_name": "com.example.pseb_md"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "594621823932-26fo994bm1jf6v085bmhr4g2a63o14uh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
+          "current_key": "AIzaSyCPmT0vqFJXwvmP9bROCxchOa9C1YZBMhs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "594621823932-26fo994bm1jf6v085bmhr4g2a63o14uh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "594621823932-ee1qq19j6ujsep85tescavsnqiqqiqpv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pitchflow.app"
+              }
+            }
+          ]
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:536364226745:android:2a2ed067bebc9731d42368",
+        "mobilesdk_app_id": "1:594621823932:android:570a3b41bc8777426d89b9",
         "android_client_info": {
-          "package_name": "de.assignoperator.ao"
+          "package_name": "com.lifekarts.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "594621823932-1abf6fil46ns4b0p7j7k30o06c6hl4pd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lifekarts.app",
+            "certificate_hash": "95d8b785eafba51d2ab43f7050ed1b52feaea37a"
+          }
+        },
+        {
+          "client_id": "594621823932-31gphr6befrgir0fhcaf9159u1dq31co.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lifekarts.app",
+            "certificate_hash": "3159febf35783160b1da9ab420103592aa2f0c55"
+          }
+        },
+        {
+          "client_id": "594621823932-rb6s2eik3v2vmd1cbqu45fuje44dvuof.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lifekarts.app",
+            "certificate_hash": "9b3428a80591f1b8f99788fa100d285216d2d750"
+          }
+        },
+        {
+          "client_id": "594621823932-26fo994bm1jf6v085bmhr4g2a63o14uh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
+          "current_key": "AIzaSyCPmT0vqFJXwvmP9bROCxchOa9C1YZBMhs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:536364226745:android:40976f8df4e99f95d42368",
-        "android_client_info": {
-          "package_name": "de.safevacu.app"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDLN6UWJ677d2hG59jVt2CJYu3nVEDQoYM"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "594621823932-26fo994bm1jf6v085bmhr4g2a63o14uh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "594621823932-ee1qq19j6ujsep85tescavsnqiqqiqpv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pitchflow.app"
+              }
+            }
+          ]
         }
       }
     }

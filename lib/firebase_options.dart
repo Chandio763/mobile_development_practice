@@ -50,19 +50,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDutVtGzxv606EbO7e1XTUUK3TNoG85-Ts',
-    appId: '1:474908204718:android:d2f72a78d1f2742a86173f',
-    messagingSenderId: '474908204718',
-    projectId: 'pseb-mobile-development',
-    storageBucket: 'pseb-mobile-development.firebasestorage.app',
+    apiKey: 'AIzaSyCPmT0vqFJXwvmP9bROCxchOa9C1YZBMhs',
+    appId: '1:594621823932:android:1c05209a9c979b3c6d89b9',
+    messagingSenderId: '594621823932',
+    projectId: 'medical-app-76413',
+    storageBucket: 'medical-app-76413.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCbaVj4BjDrjqlk02OzmSsNL67tJE5D7wQ',
-    appId: '1:474908204718:ios:a871610466cb3ab186173f',
-    messagingSenderId: '474908204718',
-    projectId: 'pseb-mobile-development',
-    storageBucket: 'pseb-mobile-development.firebasestorage.app',
+    apiKey: 'AIzaSyBA30-PWu6nEVBETo1PWDOL5ujhP4WamZ4',
+    appId: '1:594621823932:ios:ac6f53b4a38c3b396d89b9',
+    messagingSenderId: '594621823932',
+    projectId: 'medical-app-76413',
+    storageBucket: 'medical-app-76413.firebasestorage.app',
+    androidClientId: '594621823932-1abf6fil46ns4b0p7j7k30o06c6hl4pd.apps.googleusercontent.com',
+    iosClientId: '594621823932-7e46b6u3nsn3t8mqcie1vk35rbjfbkoo.apps.googleusercontent.com',
     iosBundleId: 'com.example.psebMd',
   );
 }

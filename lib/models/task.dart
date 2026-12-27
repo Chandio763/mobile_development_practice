@@ -7,6 +7,7 @@ class TaskModel {
   String description;
   bool isCompleted;
   DateTime? completedAt;
+  String? imageUrl;
 
   TaskModel({
     required this.title,
@@ -15,6 +16,7 @@ class TaskModel {
     this.completedAt,
     this.ref,
     this.uid,
+    this.imageUrl
   });
 
   //Create a toMap method to store in firebase
@@ -22,6 +24,7 @@ class TaskModel {
     return {
       "uid": uid,
       "title": title,
+      'imageUrl': imageUrl,
       'description': description,
       'isCompleted': isCompleted,
       'completedAt': completedAt?.millisecondsSinceEpoch,
@@ -32,6 +35,7 @@ class TaskModel {
     return TaskModel(
       uid: task['uid'],
       ref : ref,
+      imageUrl: task['imageUrl'],
       title: task['title'],
       description: task['description'] ?? '',
       isCompleted: task['isCompleted'] ?? false,
