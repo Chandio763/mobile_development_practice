@@ -31,10 +31,10 @@
               "client_type": 3
             },
             {
-              "client_id": "594621823932-ee1qq19j6ujsep85tescavsnqiqqiqpv.apps.googleusercontent.com",
+              "client_id": "594621823932-7e46b6u3nsn3t8mqcie1vk35rbjfbkoo.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.pitchflow.app"
+                "bundle_id": "com.example.psebMd"
               }
             }
           ]
@@ -91,10 +91,10 @@
               "client_type": 3
             },
             {
-              "client_id": "594621823932-ee1qq19j6ujsep85tescavsnqiqqiqpv.apps.googleusercontent.com",
+              "client_id": "594621823932-7e46b6u3nsn3t8mqcie1vk35rbjfbkoo.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.pitchflow.app"
+                "bundle_id": "com.example.psebMd"
               }
             }
           ]

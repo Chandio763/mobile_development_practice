@@ -40,6 +40,9 @@ dependencies:
   cloud_firestore: ^7.3.0
   firebase_storage: ^14.2.0
   image_picker: ^1.2.4
+  firebase_messaging: ^17.2.0
+  firebase_crashlytics: ^6.2.0
+  firebase_analytics: ^13.2.0
 
 dev_dependencies:
   flutter_test:

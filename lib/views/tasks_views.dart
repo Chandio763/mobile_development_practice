@@ -103,7 +103,8 @@ class TasksViews extends StatelessWidget {
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Get.toNamed('/create-task');
+          // Get.toNamed('/create-task');
+          throw Exception();
         },
         child: Icon(Icons.add),
       ),

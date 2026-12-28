@@ -1,5 +1,9 @@
+import 'dart:ui';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pseb_md/controllers/tasks_controller.dart';
@@ -12,6 +16,7 @@ import 'bindings/create_task_binding.dart';
 import 'controllers/auth_controller.dart';
 import 'firebase_options.dart';
 import 'bindings/tasks_binding.dart';
+import 'services/push_notification_service.dart';
 import 'views/create_task_view.dart';
 import 'views/forgot_password_view.dart';
 import 'views/login_view.dart';
@@ -24,6 +29,18 @@ Future<void> main() async {
   await Firebase.initializeApp(
     name: 'pseb_md',
     options: DefaultFirebaseOptions.currentPlatform);
+  Get.put<NotificationService>(NotificationService()).initialize();
+
+  // Pass all uncaught "fatal" errors from the framework to Crashlytics
+  FlutterError.onError = (errorDetails) {
+      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+    };
+  // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  
   runApp(const MyApp());
 }
 
